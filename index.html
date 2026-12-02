@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Express Cloud Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <h1 id="app-title">Loading Dashboard...</h1>
+    <span id="env-badge" class="badge">ENV</span>
+  </header>
+
+  <main class="container">
+    <div id="error-banner" class="alert hidden" role="alert"></div>
+
+    <section class="card form-section">
+      <h2>Add New Task</h2>
+      <form id="item-form">
+        <input type="text" id="title" placeholder="Task title..." required />
+        <select id="category" required>
+          <option value="">Select Category</option>
+          <option value="Backend">Backend</option>
+          <option value="Frontend">Frontend</option>
+          <option value="DevOps">DevOps</option>
+          <option value="Cloud">Cloud</option>
+        </select>
+        <select id="status">
+          <option value="Pending">Pending</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Completed">Completed</option>
+        </select>
+        <button type="submit" id="submit-btn">Add Item</button>
+      </form>
+    </section>
+
+    <div id="loader" class="loader">Loading items from server...</div>
+    <section id="items-grid" class="grid"></section>
+  </main>
+
+  <script src="dashboard_project.js"></script>
+</body>
+</html>
